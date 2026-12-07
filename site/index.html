@@ -388,10 +388,10 @@ dialog.reader[open] { animation: slide-in .38s cubic-bezier(.16,1,.3,1); }
       'jam': 'Game jam', 'course': 'Curso', 'now': 'hoje',
     },
   };
-  let lang = 'en', lens = 'all';
+  let lang = /^pt(?:-|$)/i.test(navigator.language || '') ? 'pt' : 'en', lens = 'all';
   // PDFs do currículo, anexos da página Résumé (gerados à parte, sem os itens ainda a preencher).
   const RESUME_PDF = { en: 'hugo-uchoas-borges-resume-en.pdf', pt: 'hugo-uchoas-borges-curriculo-pt.pdf' };
-  try { const s = localStorage.getItem('lang'); if (s === 'pt' || s === 'en') lang = s } catch (e) { /* sandbox sem storage: fica em inglês */ }
+  try { const s = localStorage.getItem('lang'); if (s === 'pt' || s === 'en') lang = s } catch (e) { /* sandbox sem storage: usa o idioma do navegador */ }
   const t = k => T[lang][k] ?? T.en[k] ?? k;
   // Campo traduzido: `<campo>-pt` em português, o original como reserva.
   const f = (p, k) => (lang === 'pt' && p[k + '-pt']) || p[k] || '';
